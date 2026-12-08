@@ -25,8 +25,9 @@ resource "azurerm_storage_account" "tfstate" {
   account_tier             = "Standard"
   account_replication_type = "LRS"
 
-  # Entra ID only, no account keys, no anonymous access
+  # Entra ID only, no account keys, no local users, no anonymous access
   shared_access_key_enabled       = false
+  local_user_enabled              = false
   default_to_oauth_authentication = true
   allow_nested_items_to_be_public = false
   https_traffic_only_enabled      = true
