@@ -139,6 +139,20 @@ variable "readiness_path" {
   default     = null
 }
 
+variable "job" {
+  description = "Optional manual job that runs with the app's image, e.g. database migrations. null means no job."
+  type = object({
+    command         = list(string)
+    timeout_seconds = optional(number, 300)
+  })
+  default = null
+
+  validation {
+    condition     = var.job == null ? true : length(var.job.command) > 0 && var.job.timeout_seconds >= 60 && var.job.timeout_seconds <= 3600
+    error_message = "job.command must not be empty, and job.timeout_seconds must be between 60 and 3600."
+  }
+}
+
 variable "alert_email" {
   description = "Email that gets an alert when requests fail. null means no alert."
   type        = string
