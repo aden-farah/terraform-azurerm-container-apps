@@ -23,6 +23,11 @@ variable "container_app_environment_id" {
   type        = string
 }
 
+variable "log_analytics_workspace_id" {
+  description = "ID of the Log Analytics workspace that Application Insights stores data in."
+  type        = string
+}
+
 variable "image" {
   description = "Container image to deploy first, with a pinned tag or digest, e.g. ghcr.io/org/app:1a2b3c4. Later deploys are done by CD."
   type        = string
@@ -132,6 +137,17 @@ variable "readiness_path" {
   description = "HTTP path for the readiness probe, e.g. /ready. null turns the probe off."
   type        = string
   default     = null
+}
+
+variable "alert_email" {
+  description = "Email that gets an alert when requests fail. null means no alert."
+  type        = string
+  default     = null
+
+  validation {
+    condition     = var.alert_email == null || can(regex("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", var.alert_email))
+    error_message = "alert_email must be a valid email address or null."
+  }
 }
 
 variable "tags" {
